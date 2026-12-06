@@ -94,7 +94,7 @@ function NavLinks({
   return (
     <nav
       aria-label={t("nav.main")}
-      className="mx-auto flex w-full max-w-6xl gap-1 overflow-x-auto px-3 pb-2 lg:hidden"
+      className="mx-auto grid w-full max-w-6xl grid-cols-4 gap-1 px-3 pb-2.5 lg:hidden"
     >
       {NAV_ITEMS.map((item) => {
         const active = pathname ? item.isActive(pathname) : false;
@@ -103,14 +103,14 @@ function NavLinks({
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`flex min-h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[0.78rem] font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+            className={`flex min-h-11 flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-1.5 text-center text-[0.72rem] font-semibold leading-tight transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               active
                 ? "bg-chip text-primary"
                 : "text-muted hover:bg-surface hover:text-ink"
             }`}
           >
-            <Icon name={item.icon} className="h-[1.15rem] w-[1.15rem]" />
-            {t(item.label)}
+            <Icon name={item.icon} className="h-[1.15rem] w-[1.15rem] shrink-0" />
+            <span className="max-w-full truncate">{t(item.label)}</span>
           </Link>
         );
       })}

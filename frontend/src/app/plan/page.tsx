@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
+import {
+  BackToHospitalsLink,
+  ServiceErrorCard,
+} from "@/components/PageFeedback";
 import StayPlanner from "@/components/StayPlanner";
 import { getAllListings } from "@/lib/api";
 import { getHospital } from "@/lib/hospitals";
@@ -18,13 +21,8 @@ type PageProps = {
 
 export default function PlanPage({ searchParams }: PageProps) {
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-10 sm:py-14">
-      <Link
-        href="/"
-        className="inline-flex items-center gap-1 text-sm font-medium text-link hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        <span aria-hidden="true">←</span> All hospitals
-      </Link>
+    <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-8 sm:py-14">
+      <BackToHospitalsLink />
 
       <Suspense fallback={<PlannerSkeleton />}>
         <PlannerContent searchParams={searchParams} />
@@ -56,10 +54,10 @@ async function PlannerContent({ searchParams }: PageProps) {
         <p className="text-sm font-semibold uppercase tracking-wide text-link">
           Expense estimate
         </p>
-        <h1 className="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-5xl">
           Plan your stay
         </h1>
-        <p className="mt-3 max-w-prose text-lg leading-relaxed text-ink/80">
+        <p className="mt-3 max-w-prose text-lg leading-relaxed text-muted">
           Choose the places you expect to use near the hospital, and we&apos;ll
           add up stay, food and transport from the listed rates.
         </p>
@@ -68,25 +66,11 @@ async function PlannerContent({ searchParams }: PageProps) {
       {listings ? (
         <StayPlanner listings={listings} initialHospital={initialHospital} />
       ) : (
-        <PlannerError />
+        <ServiceErrorCard
+          title="We couldn't load the planner"
+          retryHref="/plan"
+        />
       )}
-    </div>
-  );
-}
-
-function PlannerError() {
-  return (
-    <div className="mt-8 rounded-2xl border border-saffron bg-surface p-6">
-      <h2 className="text-xl font-bold">We couldn&apos;t load the planner</h2>
-      <p className="mt-2 leading-relaxed text-ink/80">
-        The listings service may be offline. Please try again in a moment.
-      </p>
-      <Link
-        href="/plan"
-        className="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-strong focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        Try again
-      </Link>
     </div>
   );
 }

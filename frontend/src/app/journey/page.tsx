@@ -6,9 +6,9 @@ import { Icon, type IconName } from "@/components/icons";
 import { useLocale } from "@/components/LocaleProvider";
 import { HOSPITALS, type Hospital } from "@/lib/hospitals";
 import type { MessageKey } from "@/lib/i18n";
+import { useSelectedHospital } from "@/lib/useSelectedHospital";
 import { useStoredValue } from "@/lib/useStoredValue";
 
-const HOSPITAL_KEY = "sahaara-hospital";
 const JOURNEY_KEY = "sahaara-journey-v1";
 
 type JourneyStep = {
@@ -67,17 +67,8 @@ const STEPS: JourneyStep[] = [
 
 export default function JourneyPage() {
   const { t } = useLocale();
-  const [savedHospital, setSavedHospital] = useStoredValue(
-    HOSPITAL_KEY,
-    "sassoon",
-  );
+  const { hospitalId, hospital, selectHospital } = useSelectedHospital();
   const [stepsRaw, setStepsRaw] = useStoredValue(JOURNEY_KEY, "[]");
-
-  const hospitalId: Hospital["id"] = HOSPITALS.some(
-    (item) => item.id === savedHospital,
-  )
-    ? (savedHospital as Hospital["id"])
-    : "sassoon";
 
   const done = useMemo(() => {
     try {
@@ -94,7 +85,7 @@ export default function JourneyPage() {
   }, [stepsRaw]);
 
   function chooseHospital(id: Hospital["id"]) {
-    setSavedHospital(id);
+    selectHospital(id);
   }
 
   function toggleStep(id: number) {
@@ -108,19 +99,17 @@ export default function JourneyPage() {
     setStepsRaw("[]");
   }
 
-  const hospital =
-    HOSPITALS.find((item) => item.id === hospitalId) ?? HOSPITALS[0];
   const allDone = done.length === STEPS.length;
   const progress = Math.round((done.length / STEPS.length) * 100);
 
   return (
-    <main className="container-page pb-16 pt-10 sm:pt-14">
+    <main className="container-page pb-16 pt-8 sm:pt-14">
       <header className="max-w-3xl">
         <p className="eyebrow">
           <Icon name="route" className="h-4 w-4" />
           {t("journey.eyebrow")}
         </p>
-        <h1 className="mt-3 text-balance font-display text-[2.6rem] leading-[1.04] text-ink sm:text-5xl lg:text-6xl">
+        <h1 className="mt-3 text-balance font-display text-[2.25rem] leading-[1.06] text-ink sm:text-5xl lg:text-6xl">
           {t("journey.title")}
         </h1>
         <p className="mt-4 text-pretty text-lg leading-relaxed text-muted sm:text-xl">
@@ -135,7 +124,7 @@ export default function JourneyPage() {
               {t("journey.hospitalLabel")}
             </p>
             <div
-              className="mt-3 flex gap-2 overflow-x-auto pb-1"
+              className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
               role="group"
               aria-label={t("journey.hospitalLabel")}
             >
@@ -203,7 +192,7 @@ export default function JourneyPage() {
             )}
           </div>
 
-          <ol className="relative mt-5 space-y-3">
+          <div className="relative mt-5">
             <div
               aria-hidden="true"
               className="absolute bottom-6 left-[2.375rem] top-6 w-[3px] rounded-full bg-line"
@@ -216,7 +205,8 @@ export default function JourneyPage() {
               }}
             />
 
-            {STEPS.map((step, index) => {
+            <ol className="space-y-3">
+              {STEPS.map((step, index) => {
               const isDone = done.includes(step.id);
               return (
                 <li key={step.id} className="relative z-10">
@@ -289,7 +279,8 @@ export default function JourneyPage() {
                 </li>
               );
             })}
-          </ol>
+            </ol>
+          </div>
 
           {allDone && (
             <div
@@ -313,7 +304,7 @@ export default function JourneyPage() {
           )}
         </section>
 
-        <aside className="lg:sticky lg:top-40">
+        <aside className="lg:sticky lg:top-24">
           <div className="rounded-[1.5rem] border border-line bg-surface p-5">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage/15 text-done">
               <Icon name="leaf" className="h-5 w-5" />

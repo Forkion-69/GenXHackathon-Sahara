@@ -2,6 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import HospitalBrowser from "@/components/HospitalBrowser";
+import {
+  BackToHospitalsLink,
+  ServiceErrorCard,
+} from "@/components/PageFeedback";
 import { getListings } from "@/lib/api";
 import { getHospital, type Hospital } from "@/lib/hospitals";
 import type { Listing } from "@/lib/types";
@@ -10,13 +14,8 @@ type PageProps = { params: Promise<{ hospital: string }> };
 
 export default function HospitalPage({ params }: PageProps) {
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-10 sm:py-14">
-      <Link
-        href="/"
-        className="inline-flex items-center gap-1 text-sm font-medium text-link hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        <span aria-hidden="true">←</span> All hospitals
-      </Link>
+    <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-8 sm:py-14">
+      <BackToHospitalsLink />
 
       <Suspense fallback={<HospitalSkeleton />}>
         <HospitalContent params={params} />
@@ -48,7 +47,10 @@ async function HospitalContent({ params }: PageProps) {
         {listings ? (
           <HospitalBrowser listings={listings} />
         ) : (
-          <ListingsError hospital={hospital} />
+          <ServiceErrorCard
+            title="We couldn't load the listings"
+            retryHref={`/hospitals/${hospital.id}`}
+          />
         )}
       </div>
     </div>
@@ -62,44 +64,27 @@ function HospitalHeader({ hospital }: { hospital: Hospital }) {
         Support near
       </p>
       <div className="mt-1 flex flex-wrap items-center gap-3">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
           {hospital.name}
         </h1>
         {hospital.isSample && (
-          <span className="rounded-full bg-saffron/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink/70">
+          <span className="rounded-full bg-saffron/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink">
             Demo hospital
           </span>
         )}
       </div>
-      <p className="mt-2 text-base text-ink/70">{hospital.address}</p>
-      <p className="mt-4 max-w-prose text-lg leading-relaxed">
+      <p className="mt-2 text-base text-muted">{hospital.address}</p>
+      <p className="mt-4 max-w-prose text-lg leading-relaxed text-ink">
         Places to stay, food and transport that already exist around this
         hospital.
       </p>
       <Link
         href={`/plan?hospital=${hospital.id}`}
-        className="mt-5 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-strong focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="btn-primary mt-5 w-full sm:w-auto"
       >
         Estimate your stay cost <span aria-hidden="true">→</span>
       </Link>
     </header>
-  );
-}
-
-function ListingsError({ hospital }: { hospital: Hospital }) {
-  return (
-    <div className="rounded-2xl border border-saffron bg-surface p-6">
-      <h2 className="text-xl font-bold">We couldn&apos;t load the listings</h2>
-      <p className="mt-2 leading-relaxed text-ink/80">
-        The listings service may be offline. Please try again in a moment.
-      </p>
-      <Link
-        href={`/hospitals/${hospital.id}`}
-        className="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-strong focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        Try again
-      </Link>
-    </div>
   );
 }
 

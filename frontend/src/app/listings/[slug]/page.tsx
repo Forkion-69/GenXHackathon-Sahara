@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import {
+  BackToHospitalsLink,
+  ServiceErrorCard,
+} from "@/components/PageFeedback";
 import { getListing } from "@/lib/api";
 import {
   CATEGORY_BADGE_STYLES,
@@ -14,13 +18,8 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 export default function ListingPage({ params }: PageProps) {
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-10 sm:py-14">
-      <Link
-        href="/"
-        className="inline-flex items-center gap-1 text-sm font-medium text-link hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        <span aria-hidden="true">←</span> All hospitals
-      </Link>
+    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-8 sm:py-14">
+      <BackToHospitalsLink />
 
       <Suspense fallback={<ListingSkeleton />}>
         <ListingContent params={params} />
@@ -36,7 +35,13 @@ async function ListingContent({ params }: PageProps) {
   try {
     listing = await getListing(slug);
   } catch {
-    return <ListingError slug={slug} />;
+    return (
+      <ServiceErrorCard
+        title="We couldn't load this listing"
+        retryHref={`/listings/${slug}`}
+        headingLevel="h1"
+      />
+    );
   }
 
   if (!listing) {
@@ -72,10 +77,10 @@ function ListingDetail({ listing }: { listing: Listing }) {
           )}
         </div>
 
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
           {listing.name}
         </h1>
-        <p className="mt-3 max-w-prose text-lg leading-relaxed">
+        <p className="mt-3 max-w-prose text-lg leading-relaxed text-ink">
           {listing.summary}
         </p>
         <p className="mt-4 text-lg font-bold text-link">
@@ -83,14 +88,14 @@ function ListingDetail({ listing }: { listing: Listing }) {
         </p>
 
         {hospitals.length > 0 && (
-          <p className="mt-3 text-sm leading-relaxed text-ink/70">
+          <p className="mt-3 text-sm leading-relaxed text-muted">
             Near{" "}
             {hospitals.map((hospital, index) => (
               <span key={hospital.id}>
                 {index > 0 && " and "}
                 <Link
                   href={`/hospitals/${hospital.id}`}
-                  className="font-semibold text-link hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="inline-flex min-h-11 items-center font-semibold text-link hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {hospital.name}
                 </Link>
@@ -113,7 +118,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.address)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="font-semibold text-link hover:underline"
+                className="inline-flex min-h-11 items-center font-semibold text-link hover:underline"
               >
                 Open in Maps
               </a>
@@ -135,7 +140,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
                   <a
                     key={number}
                     href={`tel:${number.replace(/[^\d+]/g, "")}`}
-                    className="font-semibold text-link hover:underline"
+                    className="inline-flex min-h-11 items-center font-semibold text-link hover:underline"
                   >
                     {number}
                   </a>
@@ -147,7 +152,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
             <DetailItem label="Email">
               <a
                 href={`mailto:${listing.email}`}
-                className="font-semibold text-link hover:underline"
+                className="inline-flex min-h-11 items-center break-all font-semibold text-link hover:underline"
               >
                 {listing.email}
               </a>
@@ -159,7 +164,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
                 href={listing.website}
                 target="_blank"
                 rel="noreferrer"
-                className="font-semibold text-link hover:underline"
+                className="inline-flex min-h-11 items-center font-semibold text-link hover:underline"
               >
                 Visit website
               </a>
@@ -167,7 +172,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
           )}
         </dl>
         {listing.contactNote && (
-          <p className="mt-3 text-sm leading-relaxed text-ink/70">
+          <p className="mt-3 text-sm leading-relaxed text-muted">
             {listing.contactNote}
           </p>
         )}
@@ -177,7 +182,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
         <h2 id="about-heading" className="text-xl font-bold">
           About this place
         </h2>
-        <p className="mt-2 max-w-prose text-base leading-relaxed text-ink/80">
+        <p className="mt-2 max-w-prose text-base leading-relaxed text-ink">
           {listing.description}
         </p>
       </section>
@@ -187,7 +192,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
           What people say
         </h2>
         {listing.reviews.length === 0 ? (
-          <p className="mt-2 text-base text-ink/70">
+          <p className="mt-2 text-base text-muted">
             No feedback has been added yet.
           </p>
         ) : (
@@ -210,15 +215,15 @@ function ListingDetail({ listing }: { listing: Listing }) {
                       {review.authorRole}
                     </span>
                     {review.isSample && (
-                      <span className="rounded-full bg-chip px-2.5 py-0.5 text-xs font-semibold text-ink/70">
+                      <span className="rounded-full bg-chip px-2.5 py-0.5 text-xs font-semibold text-muted">
                         Sample feedback
                       </span>
                     )}
                   </div>
-                  <p className="mt-2 text-base leading-relaxed text-ink/80">
+                  <p className="mt-2 text-base leading-relaxed text-ink">
                     {review.text}
                   </p>
-                  <p className="mt-2 text-xs text-ink/70">
+                  <p className="mt-2 text-xs text-muted">
                     {formatDate(review.date)}
                     {review.source ? ` · ${review.source}` : ""}
                   </p>
@@ -236,7 +241,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
         <h2 id="source-heading" className="text-lg font-bold">
           Where this information comes from
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink/80">
+        <p className="mt-2 text-sm leading-relaxed text-ink">
           Source:{" "}
           {listing.source.url ? (
             <a
@@ -251,11 +256,11 @@ function ListingDetail({ listing }: { listing: Listing }) {
             listing.source.label
           )}
         </p>
-        <p className="mt-1 text-sm text-ink/70">
+        <p className="mt-1 text-sm text-muted">
           Last checked {formatDate(listing.lastCheckedAt)}
         </p>
         {listing.isSample && (
-          <p className="mt-3 text-sm leading-relaxed text-ink/70">
+          <p className="mt-3 text-sm leading-relaxed text-muted">
             This is sample data for the Sahaara demo. It is not a verified
             provider.
           </p>
@@ -273,30 +278,11 @@ function DetailItem({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-xl bg-surface p-3">
-      <dt className="text-xs font-semibold uppercase tracking-wide text-ink/70">
+    <div className="min-w-0 break-words rounded-xl border border-line/60 bg-surface p-3.5">
+      <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
         {label}
       </dt>
-      <dd className="mt-1 text-sm leading-relaxed text-ink/80">{children}</dd>
-    </div>
-  );
-}
-
-function ListingError({ slug }: { slug: string }) {
-  return (
-    <div className="mt-6 rounded-2xl border border-saffron bg-surface p-6">
-      <h1 className="text-2xl font-bold">
-        We couldn&apos;t load this listing
-      </h1>
-      <p className="mt-2 leading-relaxed text-ink/80">
-        The listings service may be offline. Please try again in a moment.
-      </p>
-      <Link
-        href={`/listings/${slug}`}
-        className="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-strong focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        Try again
-      </Link>
+      <dd className="mt-1 text-sm leading-relaxed text-ink">{children}</dd>
     </div>
   );
 }

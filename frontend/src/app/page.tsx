@@ -6,9 +6,7 @@ import { Icon, type IconName } from "@/components/icons";
 import { useLocale } from "@/components/LocaleProvider";
 import { HOSPITALS, type Hospital } from "@/lib/hospitals";
 import type { MessageKey } from "@/lib/i18n";
-import { useStoredValue } from "@/lib/useStoredValue";
-
-const HOSPITAL_KEY = "sahaara-hospital";
+import { useSelectedHospital } from "@/lib/useSelectedHospital";
 
 type NeedTile = {
   id: string;
@@ -66,22 +64,11 @@ const NEED_TILES: NeedTile[] = [
 
 export default function Home() {
   const { t } = useLocale();
-  const [savedHospital, setSavedHospital] = useStoredValue(
-    HOSPITAL_KEY,
-    "sassoon",
-  );
-  const hospitalId: Hospital["id"] = HOSPITALS.some(
-    (item) => item.id === savedHospital,
-  )
-    ? (savedHospital as Hospital["id"])
-    : "sassoon";
+  const { hospitalId, hospital, selectHospital } = useSelectedHospital();
 
   function chooseHospital(id: Hospital["id"]) {
-    setSavedHospital(id);
+    selectHospital(id);
   }
-
-  const hospital =
-    HOSPITALS.find((item) => item.id === hospitalId) ?? HOSPITALS[0];
 
   return (
     <main>
@@ -95,13 +82,13 @@ export default function Home() {
           className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-sage/15 blur-3xl"
         />
 
-        <div className="container-page relative grid gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14 lg:pb-20 lg:pt-20">
+        <div className="container-page relative grid gap-8 pb-14 pt-8 sm:gap-10 sm:pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14 lg:pb-20 lg:pt-20">
           <div className="animate-fade-up">
             <p className="eyebrow">
               <Icon name="sparkle" className="h-4 w-4" />
               {t("home.eyebrow")}
             </p>
-            <h1 className="mt-4 max-w-[13ch] text-balance font-display text-[2.9rem] leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[4.35rem]">
+            <h1 className="mt-4 max-w-[14ch] text-balance font-display text-[2.35rem] leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[4.35rem]">
               {t("home.title")}
             </h1>
             <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-muted sm:text-xl">
@@ -128,13 +115,13 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="relative animate-fade-up-late">
+          <div className="relative mb-4 animate-fade-up-late sm:mb-0">
             <div className="glass rounded-[2rem] p-2.5 shadow-[0_30px_80px_-42px_rgba(59,29,20,0.55)]">
               <HeroScene className="h-auto w-full rounded-[1.55rem]" />
             </div>
-            <div className="absolute -bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink shadow-sm sm:left-6">
-              <span className="h-2 w-2 rounded-full bg-done" />
-              {t("home.rhythm")}
+            <div className="absolute -bottom-4 left-4 inline-flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink shadow-sm sm:left-6 sm:py-2.5">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-done" />
+              <span className="truncate">{t("home.rhythm")}</span>
             </div>
           </div>
         </div>
@@ -223,7 +210,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="mt-5 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
               {NEED_TILES.map((tile) => (
                 <Link
                   key={tile.id}
@@ -304,7 +291,7 @@ export default function Home() {
             </div>
             <Link
               href="/journey"
-              className="inline-flex min-h-12 w-fit items-center justify-center gap-2 rounded-full bg-surface px-6 text-sm font-semibold text-link transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface-raised hover:shadow-md active:translate-y-0"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-surface px-6 text-sm font-semibold text-link transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface-raised hover:shadow-md active:translate-y-0 sm:w-fit"
             >
               {t("home.journeyTeaserCta")}
               <Icon name="arrow-right" className="h-4 w-4" />
