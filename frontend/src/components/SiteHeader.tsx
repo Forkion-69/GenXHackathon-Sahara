@@ -31,10 +31,6 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <Suspense fallback={<SiteNavFallback variant="desktop" />}>
-          <SiteNav variant="desktop" />
-        </Suspense>
-
         <div className="flex items-center gap-2">
           <label className="relative inline-flex items-center">
             <span className="sr-only">{t("nav.language")}</span>

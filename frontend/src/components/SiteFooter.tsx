@@ -9,7 +9,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="border-t border-line bg-surface/60">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-5 py-10 sm:px-8 md:flex-row md:items-start md:justify-between">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-5 py-10 sm:px-8 md:flex-row md:items-start md:justify-between lg:pb-24">
         <div className="max-w-md">
           <div className="flex items-center gap-2">
             <BrandMark className="h-7 w-7" />

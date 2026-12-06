@@ -3,9 +3,11 @@ import "@fontsource-variable/fraunces";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/noto-sans-devanagari";
 import "./globals.css";
+import { Suspense } from "react";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import { SiteNav, SiteNavFallback } from "@/components/SiteNav";
 import SkipLink from "@/components/SkipLink";
 
 export const metadata: Metadata = {
@@ -41,6 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </div>
           <SiteFooter />
+          <Suspense fallback={<SiteNavFallback variant="desktop" />}>
+            <SiteNav variant="desktop" />
+          </Suspense>
         </LocaleProvider>
       </body>
     </html>
