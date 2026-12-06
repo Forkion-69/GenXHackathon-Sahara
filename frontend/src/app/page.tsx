@@ -44,8 +44,13 @@ export default function Home() {
               <span className="text-sm font-semibold uppercase tracking-wide text-teal">
                 {hospital.area}
               </span>
-              <span className="mt-1 text-xl font-bold leading-tight">
+              <span className="mt-1 flex flex-wrap items-center gap-2 text-xl font-bold leading-tight">
                 {hospital.name}
+                {hospital.isSample && (
+                  <span className="rounded-full bg-marigold/30 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-ink/70">
+                    Demo
+                  </span>
+                )}
               </span>
               <span className="mt-1 text-sm text-ink/70">
                 {hospital.address}

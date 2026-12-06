@@ -1,6 +1,6 @@
 export type ListingCategory = "stay" | "food" | "transport";
 
-export type ListingHospital = "sassoon" | "kem";
+export type ListingHospital = "sassoon" | "kem" | "deccan" | "hadapsar";
 
 export type ListingProviderType =
   | "dharamshala"

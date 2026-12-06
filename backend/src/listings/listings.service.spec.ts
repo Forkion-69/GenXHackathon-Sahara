@@ -1,5 +1,8 @@
 import { NotFoundException } from '@nestjs/common';
-import { describe, expect, it } from 'vitest';
+import type { Connection, Model } from 'mongoose';
+import { describe, expect, it, vi } from 'vitest';
+import type { Listing } from './listing.schema.js';
+import { SEED_LISTINGS } from './listings.seed.js';
 import { ListingsService } from './listings.service.js';
 
 describe('ListingsService (seed fallback)', () => {
@@ -7,7 +10,7 @@ describe('ListingsService (seed fallback)', () => {
 
   it('returns every seed listing when no filter is given', async () => {
     const listings = await service.findAll();
-    expect(listings).toHaveLength(13);
+    expect(listings).toHaveLength(19);
   });
 
   it('orders listings by need, then name', async () => {
@@ -26,12 +29,32 @@ describe('ListingsService (seed fallback)', () => {
     ).toBe(true);
   });
 
+  it('supports the two demo hospitals', async () => {
+    for (const hospital of ['deccan', 'hadapsar'] as const) {
+      const listings = await service.findAll({ hospital });
+
+      expect(listings.length).toBeGreaterThanOrEqual(3);
+      expect(
+        listings.every((listing) => listing.hospitals.includes(hospital)),
+      ).toBe(true);
+    }
+  });
+
   it('filters listings by category', async () => {
     const listings = await service.findAll({ category: 'food' });
 
     expect(listings.length).toBeGreaterThan(0);
     expect(
       listings.every((listing) => listing.category === 'food'),
+    ).toBe(true);
+  });
+
+  it('filters listings by provider type', async () => {
+    const listings = await service.findAll({ providerType: 'dharamshala' });
+
+    expect(listings.length).toBeGreaterThan(0);
+    expect(
+      listings.every((listing) => listing.providerType === 'dharamshala'),
     ).toBe(true);
   });
 
@@ -75,5 +98,42 @@ describe('ListingsService (seed fallback)', () => {
     await expect(service.findBySlug('not-a-listing')).rejects.toBeInstanceOf(
       NotFoundException,
     );
+  });
+
+  it('queries MongoDB with all filters when connected', async () => {
+    const exec = vi.fn().mockResolvedValue([]);
+    const lean = vi.fn().mockReturnValue({ exec });
+    const find = vi.fn().mockReturnValue({ lean });
+    const model = { find } as unknown as Model<Listing>;
+    const connection = { readyState: 1 } as Connection;
+    const databaseService = new ListingsService(model, connection);
+
+    await databaseService.findAll({
+      hospital: 'kem',
+      category: 'stay',
+      providerType: 'dharamshala',
+    });
+
+    expect(find).toHaveBeenCalledWith({
+      hospitals: 'kem',
+      category: 'stay',
+      providerType: 'dharamshala',
+    });
+  });
+
+  it('finds a listing by slug in MongoDB when connected', async () => {
+    const seed = SEED_LISTINGS[0];
+    const exec = vi.fn().mockResolvedValue(seed);
+    const lean = vi.fn().mockReturnValue({ exec });
+    const findOne = vi.fn().mockReturnValue({ lean });
+    const model = { findOne } as unknown as Model<Listing>;
+    const connection = { readyState: 1 } as Connection;
+    const databaseService = new ListingsService(model, connection);
+
+    const listing = await databaseService.findBySlug(seed.slug);
+
+    expect(findOne).toHaveBeenCalledWith({ slug: seed.slug });
+    expect(listing.name).toBe(seed.name);
+    expect(listing.source.label).toBe(seed.source.label);
   });
 });

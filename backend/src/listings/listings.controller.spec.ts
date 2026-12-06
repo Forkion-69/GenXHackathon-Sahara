@@ -28,4 +28,23 @@ describe('ListingsController', () => {
       BadRequestException,
     );
   });
+
+  it('passes the provider filter to the service', async () => {
+    const listings = await controller.findAll(
+      undefined,
+      undefined,
+      'dharamshala',
+    );
+
+    expect(listings.length).toBeGreaterThan(0);
+    expect(
+      listings.every((listing) => listing.providerType === 'dharamshala'),
+    ).toBe(true);
+  });
+
+  it('rejects an unknown provider', () => {
+    expect(() => controller.findAll(undefined, undefined, 'unknown')).toThrow(
+      BadRequestException,
+    );
+  });
 });

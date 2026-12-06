@@ -16,6 +16,7 @@ import { SEED_LISTINGS } from './listings.seed.js';
 export type ListingFilters = {
   hospital?: ListingHospital;
   category?: ListingCategory;
+  providerType?: ListingProviderType;
 };
 
 export type ListingReviewDto = {
@@ -89,7 +90,10 @@ function toDto(listing: ListingLike): ListingDto {
     costPerNight: listing.costPerNight,
     costPerMeal: listing.costPerMeal,
     costPerTrip: listing.costPerTrip,
-    source: { label: listing.source.label, url: listing.source.url },
+    source: {
+      label: listing.source?.label ?? 'Source not recorded',
+      url: listing.source?.url,
+    },
     lastCheckedAt: toIsoDate(listing.lastCheckedAt),
     reviews: (listing.reviews ?? []).map((review) => ({
       authorRole: review.authorRole,
@@ -136,6 +140,7 @@ export class ListingsService {
       const query: QueryFilter<Listing> = {};
       if (filters.hospital) query.hospitals = filters.hospital;
       if (filters.category) query.category = filters.category;
+      if (filters.providerType) query.providerType = filters.providerType;
 
       const listings = await this.listingModel.find(query).lean().exec();
 
@@ -147,7 +152,9 @@ export class ListingsService {
     return SEED_LISTINGS.filter(
       (listing) =>
         (!filters.hospital || listing.hospitals.includes(filters.hospital)) &&
-        (!filters.category || listing.category === filters.category),
+        (!filters.category || listing.category === filters.category) &&
+        (!filters.providerType ||
+          listing.providerType === filters.providerType),
     )
       .map(toDto)
       .sort(byCategoryThenName);

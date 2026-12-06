@@ -22,12 +22,14 @@ export class ListingsModule {
 
     return {
       module: ListingsModule,
+      global: true,
       imports,
       controllers: [ListingsController],
       providers: [
         ListingsService,
         ...(databaseEnabled ? [ListingsSeedService] : []),
       ],
+      exports: [ListingsService],
     };
   }
 }

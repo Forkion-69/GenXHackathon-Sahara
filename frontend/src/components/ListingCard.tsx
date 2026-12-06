@@ -1,22 +1,10 @@
-import { categoryLabel } from "@/lib/categories";
-import type { Listing, ListingCategory } from "@/lib/types";
-
-const badgeStyles: Record<ListingCategory, string> = {
-  stay: "bg-teal/10 text-teal",
-  food: "bg-marigold/30 text-ink",
-  transport: "bg-ink/10 text-ink",
-};
-
-const dateFormatter = new Intl.DateTimeFormat("en-IN", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
-function formatDate(value: string): string {
-  return dateFormatter.format(new Date(value));
-}
+import Link from "next/link";
+import {
+  CATEGORY_BADGE_STYLES,
+  categoryLabel,
+} from "@/lib/categories";
+import { formatDate } from "@/lib/dates";
+import type { Listing } from "@/lib/types";
 
 export default function ListingCard({ listing }: { listing: Listing }) {
   const meta = [listing.area, listing.cost].filter(Boolean).join(" · ");
@@ -24,7 +12,7 @@ export default function ListingCard({ listing }: { listing: Listing }) {
   return (
     <article className="flex h-full flex-col rounded-2xl border border-mist bg-white p-5">
       <span
-        className={`inline-flex w-fit rounded-full px-3 py-1 text-xs font-semibold ${badgeStyles[listing.category]}`}
+        className={`inline-flex w-fit rounded-full px-3 py-1 text-xs font-semibold ${CATEGORY_BADGE_STYLES[listing.category]}`}
       >
         {categoryLabel(listing.category)}
       </span>
@@ -35,11 +23,20 @@ export default function ListingCard({ listing }: { listing: Listing }) {
       {meta && (
         <p className="mt-3 text-sm font-medium text-ink/70">{meta}</p>
       )}
-      <p className="mt-auto pt-4 text-xs leading-relaxed text-ink/70">
-        Source: {listing.source.label}
-        <br />
-        Last checked {formatDate(listing.lastCheckedAt)}
-      </p>
+      <div className="mt-auto pt-4">
+        <p className="text-xs leading-relaxed text-ink/70">
+          Source: {listing.source.label}
+          <br />
+          Last checked {formatDate(listing.lastCheckedAt)}
+        </p>
+        <Link
+          href={`/listings/${listing.slug}`}
+          aria-label={`View details for ${listing.name}`}
+          className="mt-3 inline-flex text-sm font-semibold text-teal hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal"
+        >
+          View details <span aria-hidden="true">→</span>
+        </Link>
+      </div>
     </article>
   );
 }

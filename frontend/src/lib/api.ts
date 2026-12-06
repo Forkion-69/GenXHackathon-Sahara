@@ -19,3 +19,21 @@ export async function getListings(
 
   return (await response.json()) as Listing[];
 }
+
+export async function getListing(slug: string): Promise<Listing | null> {
+  const url = new URL(`/listings/${encodeURIComponent(slug)}`, API_URL);
+
+  const response = await fetch(url, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(5000),
+  });
+
+  if (response.status === 404) {
+    return null;
+  }
+  if (!response.ok) {
+    throw new Error(`Listing API returned ${response.status}`);
+  }
+
+  return (await response.json()) as Listing;
+}

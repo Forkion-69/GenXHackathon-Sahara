@@ -15,7 +15,7 @@ export default function HospitalPage({ params }: PageProps) {
         href="/"
         className="inline-flex items-center gap-1 text-sm font-medium text-teal hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal"
       >
-        <span aria-hidden="true">←</span> Both hospitals
+        <span aria-hidden="true">←</span> All hospitals
       </Link>
 
       <Suspense fallback={<HospitalSkeleton />}>
@@ -66,9 +66,16 @@ function HospitalHeader({ hospital }: { hospital: Hospital }) {
       <p className="text-sm font-semibold uppercase tracking-wide text-teal">
         Support near
       </p>
-      <h1 className="mt-1 text-4xl font-black tracking-tight sm:text-5xl">
-        {hospital.name}
-      </h1>
+      <div className="mt-1 flex flex-wrap items-center gap-3">
+        <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
+          {hospital.name}
+        </h1>
+        {hospital.isSample && (
+          <span className="rounded-full bg-marigold/30 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink/70">
+            Demo hospital
+          </span>
+        )}
+      </div>
       <p className="mt-2 text-base text-ink/70">{hospital.address}</p>
       <p className="mt-4 max-w-prose text-lg leading-relaxed">
         Places to stay, food and transport that already exist around this

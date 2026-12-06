@@ -4,7 +4,12 @@ import type { HydratedDocument } from 'mongoose';
 export const LISTING_CATEGORIES = ['stay', 'food', 'transport'] as const;
 export type ListingCategory = (typeof LISTING_CATEGORIES)[number];
 
-export const LISTING_HOSPITALS = ['sassoon', 'kem'] as const;
+export const LISTING_HOSPITALS = [
+  'sassoon',
+  'kem',
+  'deccan',
+  'hadapsar',
+] as const;
 export type ListingHospital = (typeof LISTING_HOSPITALS)[number];
 
 export const LISTING_PROVIDER_TYPES = [
@@ -84,6 +89,10 @@ export class Listing {
     required: true,
     enum: LISTING_HOSPITALS,
     index: true,
+    validate: {
+      validator: (value: string[]) => Array.isArray(value) && value.length > 0,
+      message: 'At least one hospital is required.',
+    },
   })
   hospitals!: ListingHospital[];
 
@@ -129,7 +138,7 @@ export class Listing {
   @Prop({ min: 0 })
   costPerTrip?: number;
 
-  @Prop(ListingSourceSchema)
+  @Prop({ type: ListingSourceSchema, required: true })
   source!: ListingSource;
 
   @Prop({ type: Date, required: true })
@@ -140,7 +149,14 @@ export class Listing {
 
   @Prop({ default: false })
   isSample!: boolean;
+
+  // Internal flag: seed data is owned by the app and can be safely re-synced.
+  @Prop({ default: false, index: true })
+  isSeed!: boolean;
 }
 
 export type ListingDocument = HydratedDocument<Listing>;
 export const ListingSchema = SchemaFactory.createForClass(Listing);
+
+ListingSchema.index({ hospitals: 1, category: 1 });
+ListingSchema.index({ category: 1, name: 1 });

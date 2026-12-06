@@ -429,4 +429,173 @@ export const SEED_LISTINGS: SeedListing[] = [
       ),
     ],
   },
+  {
+    slug: 'deccan-family-dharamshala',
+    name: 'Deccan Family Dharamshala',
+    category: 'stay',
+    providerType: 'dharamshala',
+    hospitals: ['deccan'],
+    summary:
+      'A free dharamshala for families staying near Deccan Community Hospital.',
+    description:
+      'A sample dharamshala for the demo. It offers free shared accommodation for a limited number of families, with basic beds and washing areas. Spaces are limited, so arrive early and confirm availability at the hospital help desk.',
+    address:
+      'Deccan Community Hospital campus, Deccan Gymkhana, Pune 411004',
+    area: 'Deccan Gymkhana',
+    contactNote:
+      'Ask at the Deccan Community Hospital help desk for the dharamshala.',
+    whoFor: 'Families of patients at Deccan Community Hospital',
+    timings: 'Open in the evening; spaces are limited',
+    cost: 'Free',
+    costPerNight: 0,
+    source: { label: 'Sample listing for the Sahaara demo' },
+    lastCheckedAt: checkedToday,
+    isSample: true,
+    reviews: [
+      sampleReview(
+        'Hospital social worker',
+        4,
+        'A free place to sleep close to the hospital. Spaces are limited, so ask early.',
+      ),
+    ],
+  },
+  {
+    slug: 'deccan-annadan',
+    name: 'Deccan Community Annadan',
+    category: 'food',
+    providerType: 'annadan',
+    hospitals: ['deccan'],
+    summary:
+      'Free meals for patients and relatives at Deccan Community Hospital.',
+    description:
+      'A sample community annadan for the demo. It serves free vegetarian meals for patients and relatives. Ask at the hospital help desk for the current serving point.',
+    address:
+      'Deccan Community Hospital campus, Deccan Gymkhana, Pune 411004',
+    area: 'Deccan Gymkhana',
+    whoFor: 'Patients and relatives at Deccan Community Hospital',
+    timings: 'Lunch and dinner; ask for current times',
+    cost: 'Free',
+    costPerMeal: 0,
+    source: { label: 'Sample listing for the Sahaara demo' },
+    lastCheckedAt: checkedToday,
+    isSample: true,
+    reviews: [
+      sampleReview(
+        'Verified volunteer',
+        5,
+        'Free meals for patients and relatives. Ask for the current serving point.',
+      ),
+    ],
+  },
+  {
+    slug: 'deccan-hospital-shuttle',
+    name: 'Deccan Hospital Shuttle',
+    category: 'transport',
+    providerType: 'shuttle',
+    hospitals: ['deccan'],
+    summary:
+      'A cheap shared shuttle from Swargate to Deccan Community Hospital.',
+    description:
+      'A sample shared shuttle for the demo. It runs between Swargate bus station and Deccan Community Hospital, with space for a small amount of luggage. It is not an ambulance; for emergencies, call 108. Confirm the pickup point and timing before you arrive.',
+    area: 'Swargate',
+    contactNote: 'Ask at the Swargate help desk for the hospital shuttle.',
+    whoFor: 'Families arriving at Swargate bus station with light luggage',
+    timings: 'Morning and evening; confirm the current schedule',
+    cost: 'About ₹40 per trip',
+    costPerTrip: 40,
+    source: { label: 'Sample listing for the Sahaara demo' },
+    lastCheckedAt: checkedToday,
+    isSample: true,
+    reviews: [
+      sampleReview(
+        'Verified volunteer',
+        4,
+        'A cheap shared ride from Swargate. Confirm the pickup point before you arrive.',
+      ),
+    ],
+  },
+  {
+    slug: 'hadapsar-family-room',
+    name: 'Hadapsar Family Room',
+    category: 'stay',
+    providerType: 'private-hospital',
+    hospitals: ['hadapsar'],
+    summary: 'A cheap family room at a hospital initiative in Hadapsar.',
+    description:
+      'A sample private-hospital initiative for the demo. It offers a small family room at a subsidised rate for relatives of patients at Hadapsar Community Hospital. Rooms are basic and limited; confirm availability before travelling.',
+    address:
+      'Hadapsar Community Hospital campus, Hadapsar, Pune 411028',
+    area: 'Hadapsar',
+    contactNote:
+      'Ask at the Hadapsar Community Hospital help desk for the family room.',
+    whoFor: 'Small families of patients at Hadapsar Community Hospital',
+    timings: 'Check-in after 2 pm; ask for current availability',
+    cost: 'About ₹250 per night',
+    costPerNight: 250,
+    source: { label: 'Sample listing for the Sahaara demo' },
+    lastCheckedAt: checkedToday,
+    isSample: true,
+    reviews: [
+      sampleReview(
+        'Family caregiver',
+        4,
+        'A quiet room for a small family, cheaper than a hotel. Confirm availability before you travel.',
+      ),
+    ],
+  },
+  {
+    slug: 'hadapsar-subsidised-canteen',
+    name: 'Hadapsar Subsidised Canteen',
+    category: 'food',
+    providerType: 'canteen',
+    hospitals: ['hadapsar'],
+    summary: 'Cheap, hot meals at Hadapsar Community Hospital.',
+    description:
+      'A sample hospital canteen for the demo. It serves simple vegetarian meals at a subsidised rate for patients and relatives. It is paid food, not free, but cheaper than eating outside.',
+    address:
+      'Hadapsar Community Hospital campus, Hadapsar, Pune 411028',
+    area: 'Hadapsar',
+    whoFor: 'Patients and relatives at Hadapsar Community Hospital',
+    timings: 'Breakfast, lunch and dinner; ask for current times',
+    cost: 'About ₹25 per meal',
+    costPerMeal: 25,
+    source: { label: 'Sample listing for the Sahaara demo' },
+    lastCheckedAt: checkedToday,
+    isSample: true,
+    reviews: [
+      sampleReview(
+        'Family caregiver',
+        4,
+        'Cheap, hot food on campus. Good when you do not want to leave the hospital.',
+      ),
+    ],
+  },
+  {
+    slug: 'hadapsar-hospital-shuttle',
+    name: 'Hadapsar Hospital Shuttle',
+    category: 'transport',
+    providerType: 'shuttle',
+    hospitals: ['hadapsar'],
+    summary:
+      'A cheap shared shuttle from Hadapsar bus stop to the hospital.',
+    description:
+      'A sample shared shuttle for the demo. It runs between Hadapsar bus stop and Hadapsar Community Hospital, with space for a small amount of luggage. It is not an ambulance; for emergencies, call 108. Confirm the pickup point and timing before you arrive.',
+    area: 'Hadapsar',
+    contactNote:
+      'Ask at the Hadapsar bus stop help desk for the hospital shuttle.',
+    whoFor: 'Families arriving at Hadapsar bus stop with light luggage',
+    timings: 'Morning and evening; confirm the current schedule',
+    cost: 'About ₹30 per trip',
+    costPerTrip: 30,
+    source: { label: 'Sample listing for the Sahaara demo' },
+    lastCheckedAt: checkedToday,
+    isSample: true,
+    reviews: [
+      sampleReview(
+        'Verified volunteer',
+        4,
+        'A cheap shared ride from the bus stop. Confirm the pickup point before you arrive.',
+      ),
+    ],
+  },
 ];

@@ -8,8 +8,10 @@ import {
 import {
   LISTING_CATEGORIES,
   LISTING_HOSPITALS,
+  LISTING_PROVIDER_TYPES,
   type ListingCategory,
   type ListingHospital,
+  type ListingProviderType,
 } from './listing.schema.js';
 import { ListingsService } from './listings.service.js';
 
@@ -21,10 +23,12 @@ export class ListingsController {
   findAll(
     @Query('hospital') hospital?: string,
     @Query('category') category?: string,
+    @Query('provider') provider?: string,
   ) {
     return this.listingsService.findAll({
       hospital: this.parseHospital(hospital),
       category: this.parseCategory(category),
+      providerType: this.parseProviderType(provider),
     });
   }
 
@@ -50,6 +54,16 @@ export class ListingsController {
     }
     throw new BadRequestException(
       `category must be one of: ${LISTING_CATEGORIES.join(', ')}`,
+    );
+  }
+
+  private parseProviderType(value?: string): ListingProviderType | undefined {
+    if (!value) return undefined;
+    if ((LISTING_PROVIDER_TYPES as readonly string[]).includes(value)) {
+      return value as ListingProviderType;
+    }
+    throw new BadRequestException(
+      `provider must be one of: ${LISTING_PROVIDER_TYPES.join(', ')}`,
     );
   }
 }

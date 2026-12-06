@@ -17,12 +17,16 @@ export class HealthController {
 
   @Get()
   check() {
+    const database = this.connection
+      ? (STATES[this.connection.readyState] ?? 'unknown')
+      : 'not configured';
+
     return {
-      status: 'ok',
+      status:
+        this.connection && this.connection.readyState !== 1 ? 'degraded' : 'ok',
       service: 'sahaara-api',
-      database: this.connection
-        ? (STATES[this.connection.readyState] ?? 'unknown')
-        : 'not configured',
+      database,
+      uptimeSeconds: Math.round(process.uptime()),
       timestamp: new Date().toISOString(),
     };
   }
