@@ -9,13 +9,18 @@ const STATES: Record<number, string> = {
   3: 'disconnecting',
 };
 
-@Controller('health')
+@Controller()
 export class HealthController {
   constructor(
     @Optional() @InjectConnection() private readonly connection?: Connection,
   ) {}
 
   @Get()
+  root() {
+    return this.check();
+  }
+
+  @Get('health')
   check() {
     const database = this.connection
       ? (STATES[this.connection.readyState] ?? 'unknown')

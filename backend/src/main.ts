@@ -1,22 +1,10 @@
 import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module.js';
+import { createApp } from './app.factory.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await createApp();
   const config = app.get(ConfigService);
-
-  const frontendUrls = (
-    config.get<string>('FRONTEND_URL') ??
-    'http://localhost:3000,http://127.0.0.1:3000'
-  )
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean);
-
-  app.enableCors({ origin: frontendUrls });
-  app.enableShutdownHooks();
 
   const port = config.get<string>('PORT') ?? '4000';
   await app.listen(port);

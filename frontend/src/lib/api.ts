@@ -5,7 +5,8 @@ import type {
   PlannerEstimateInput,
 } from "./types";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL?.trim() || "http://localhost:4000";
 
 export async function getListings(
   hospital: ListingHospital,
@@ -15,7 +16,7 @@ export async function getListings(
 
   const response = await fetch(url, {
     cache: "no-store",
-    signal: AbortSignal.timeout(5000),
+    signal: AbortSignal.timeout(10000),
   });
 
   if (!response.ok) {
@@ -30,7 +31,7 @@ export async function getAllListings(): Promise<Listing[]> {
 
   const response = await fetch(url, {
     cache: "no-store",
-    signal: AbortSignal.timeout(5000),
+    signal: AbortSignal.timeout(10000),
   });
 
   if (!response.ok) {
@@ -75,7 +76,7 @@ export async function getListing(slug: string): Promise<Listing | null> {
 
   const response = await fetch(url, {
     cache: "no-store",
-    signal: AbortSignal.timeout(5000),
+    signal: AbortSignal.timeout(10000),
   });
 
   if (response.status === 404) {
