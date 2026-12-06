@@ -17,7 +17,7 @@ export default function ListingPage({ params }: PageProps) {
     <main className="mx-auto w-full max-w-3xl px-6 py-10 sm:py-14">
       <Link
         href="/"
-        className="inline-flex items-center gap-1 text-sm font-medium text-teal hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal"
+        className="inline-flex items-center gap-1 text-sm font-medium text-link hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <span aria-hidden="true">←</span> All hospitals
       </Link>
@@ -25,11 +25,6 @@ export default function ListingPage({ params }: PageProps) {
       <Suspense fallback={<ListingSkeleton />}>
         <ListingContent params={params} />
       </Suspense>
-
-      <footer className="mt-12 border-t border-mist pt-6 text-sm leading-relaxed text-ink/70">
-        Sahaara only shares information. We don&apos;t run these services, so
-        please call or visit each place to confirm before you go.
-      </footer>
     </main>
   );
 }
@@ -71,19 +66,19 @@ function ListingDetail({ listing }: { listing: Listing }) {
             {categoryLabel(listing.category)}
           </span>
           {listing.isSample && (
-            <span className="inline-flex rounded-full bg-marigold/20 px-3 py-1 text-xs font-semibold text-ink">
+            <span className="inline-flex rounded-full bg-saffron/15 px-3 py-1 text-xs font-semibold text-ink">
               Demo listing
             </span>
           )}
         </div>
 
-        <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
           {listing.name}
         </h1>
         <p className="mt-3 max-w-prose text-lg leading-relaxed">
           {listing.summary}
         </p>
-        <p className="mt-4 text-lg font-bold text-teal">
+        <p className="mt-4 text-lg font-bold text-link">
           {listing.cost ?? "Ask the provider for current costs"}
         </p>
 
@@ -95,7 +90,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
                 {index > 0 && " and "}
                 <Link
                   href={`/hospitals/${hospital.id}`}
-                  className="font-semibold text-teal hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal"
+                  className="font-semibold text-link hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {hospital.name}
                 </Link>
@@ -118,7 +113,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.address)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="font-semibold text-teal hover:underline"
+                className="font-semibold text-link hover:underline"
               >
                 Open in Maps
               </a>
@@ -140,7 +135,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
                   <a
                     key={number}
                     href={`tel:${number.replace(/[^\d+]/g, "")}`}
-                    className="font-semibold text-teal hover:underline"
+                    className="font-semibold text-link hover:underline"
                   >
                     {number}
                   </a>
@@ -152,7 +147,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
             <DetailItem label="Email">
               <a
                 href={`mailto:${listing.email}`}
-                className="font-semibold text-teal hover:underline"
+                className="font-semibold text-link hover:underline"
               >
                 {listing.email}
               </a>
@@ -164,7 +159,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
                 href={listing.website}
                 target="_blank"
                 rel="noreferrer"
-                className="font-semibold text-teal hover:underline"
+                className="font-semibold text-link hover:underline"
               >
                 Visit website
               </a>
@@ -203,10 +198,10 @@ function ListingDetail({ listing }: { listing: Listing }) {
               return (
                 <li
                   key={`${review.authorRole}-${review.date}-${index}`}
-                  className="rounded-2xl border border-mist bg-white p-5"
+                  className="rounded-2xl border border-line bg-surface p-5"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span aria-hidden="true" className="text-marigold">
+                    <span aria-hidden="true" className="text-saffron">
                       {"★".repeat(rating)}
                       {"☆".repeat(5 - rating)}
                     </span>
@@ -215,7 +210,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
                       {review.authorRole}
                     </span>
                     {review.isSample && (
-                      <span className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-semibold text-ink/70">
+                      <span className="rounded-full bg-chip px-2.5 py-0.5 text-xs font-semibold text-ink/70">
                         Sample feedback
                       </span>
                     )}
@@ -235,7 +230,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
       </section>
 
       <section
-        className="mt-8 rounded-2xl border border-mist bg-white p-5"
+        className="mt-8 rounded-2xl border border-line bg-surface p-5"
         aria-labelledby="source-heading"
       >
         <h2 id="source-heading" className="text-lg font-bold">
@@ -248,7 +243,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
               href={listing.source.url}
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-teal hover:underline"
+              className="font-semibold text-link hover:underline"
             >
               {listing.source.label}
             </a>
@@ -278,7 +273,7 @@ function DetailItem({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-xl bg-white p-3">
+    <div className="rounded-xl bg-surface p-3">
       <dt className="text-xs font-semibold uppercase tracking-wide text-ink/70">
         {label}
       </dt>
@@ -289,7 +284,7 @@ function DetailItem({
 
 function ListingError({ slug }: { slug: string }) {
   return (
-    <div className="mt-6 rounded-2xl border border-marigold bg-white p-6">
+    <div className="mt-6 rounded-2xl border border-saffron bg-surface p-6">
       <h1 className="text-2xl font-bold">
         We couldn&apos;t load this listing
       </h1>
@@ -298,7 +293,7 @@ function ListingError({ slug }: { slug: string }) {
       </p>
       <Link
         href={`/listings/${slug}`}
-        className="mt-4 inline-flex rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal/90 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal"
+        className="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-strong focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         Try again
       </Link>
@@ -311,12 +306,12 @@ function ListingSkeleton() {
     <div role="status" className="mt-6">
       <span className="sr-only">Loading listing…</span>
       <div className="animate-pulse" aria-hidden="true">
-        <div className="h-6 w-24 rounded bg-mist" />
-        <div className="mt-3 h-12 w-3/4 rounded bg-mist" />
-        <div className="mt-3 h-5 w-full rounded bg-mist" />
-        <div className="mt-2 h-5 w-2/3 rounded bg-mist" />
-        <div className="mt-8 h-40 rounded-2xl bg-mist" />
-        <div className="mt-8 h-32 rounded-2xl bg-mist" />
+        <div className="h-6 w-24 rounded bg-chip" />
+        <div className="mt-3 h-12 w-3/4 rounded bg-chip" />
+        <div className="mt-3 h-5 w-full rounded bg-chip" />
+        <div className="mt-2 h-5 w-2/3 rounded bg-chip" />
+        <div className="mt-8 h-40 rounded-2xl bg-chip" />
+        <div className="mt-8 h-32 rounded-2xl bg-chip" />
       </div>
     </div>
   );

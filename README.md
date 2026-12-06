@@ -52,6 +52,7 @@ npm run dev:frontend     # site on :3000
 - Open http://localhost:3000 for the homepage, then choose Sassoon or KEM.
 - Hospital pages: http://localhost:3000/hospitals/sassoon and http://localhost:3000/hospitals/kem. The category buttons filter the cards instantly, without reloading the page.
 - Choose **View details** on any card to open its listing page, with practical details, reviews, and the source/last-checked note. Example: http://localhost:3000/listings/sassoon-family-dormitory.
+- Open http://localhost:3000/plan to estimate a stay. Pick a hospital, then choose the stay, food and transport listings you expect to use. The total uses the listed rates, and you can enter your own rate where a place says "ask".
 - Open http://localhost:4000/health. Expect `{"status":"ok", ...}`. With a valid `MONGODB_URI` it also shows `"database": "connected"`.
 - If the API is not running, the hospital page shows a friendly "We couldn't load the listings" message with a retry link.
 
@@ -91,7 +92,7 @@ It returns `total: 1090` with a stay / food / transport breakdown:
 
 `mealsPerDay` defaults to 3 and `trips` defaults to 2. `customStayPerNight`, `customFoodPerMeal` and `customTransportPerTrip` can override a listing's rate when a place says "ask". If a listing has no listed price and no custom rate, its line is `null` and left out of the total, with a note saying so.
 
-The response always carries a quiet reminder that this is an estimate, not a quote, and that rates must be confirmed with the provider.
+The response always carries a quiet reminder that this is an estimate, not a quote, and that rates must be confirmed with the provider. The `/plan` page uses this endpoint: it starts with a low-cost option in each area (not an emergency ambulance or patient-only food by default), lets you leave an area out, and accepts your own rate when a place says "ask".
 
 ## Data and trust
 When `MONGODB_URI` is set, the API seeds the listings collection on first start and serves from MongoDB. On every start it upserts the seed listings by slug and removes retired seed entries, so changing the seed data does not require dropping the collection. Without a database, the API serves the same data from memory.

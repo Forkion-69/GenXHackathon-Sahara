@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { CATEGORIES } from "@/lib/categories";
 import type { Listing, ListingCategory } from "@/lib/types";
@@ -8,11 +9,19 @@ import ListingCard from "./ListingCard";
 type Filter = "all" | ListingCategory;
 
 export default function HospitalBrowser({ listings }: { listings: Listing[] }) {
-  const [filter, setFilter] = useState<Filter>("all");
+  const searchParams = useSearchParams();
+  const requestedNeed = searchParams.get("need");
+  const initialFilter: Filter =
+    requestedNeed === "stay" ||
+    requestedNeed === "food" ||
+    requestedNeed === "transport"
+      ? requestedNeed
+      : "all";
+  const [filter, setFilter] = useState<Filter>(initialFilter);
 
   if (listings.length === 0) {
     return (
-      <div className="rounded-2xl border border-mist bg-white p-6">
+      <div className="rounded-2xl border border-line bg-surface p-6">
         <h2 className="text-xl font-bold">No listings yet</h2>
         <p className="mt-2 text-ink/80">
           We haven&apos;t added any support listings for this hospital yet.
@@ -64,18 +73,18 @@ export default function HospitalBrowser({ listings }: { listings: Listing[] }) {
               onClick={() => setFilter(item.id)}
               aria-pressed={active}
               disabled={disabled}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal ${
+              className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                 active
-                  ? "bg-teal text-white"
+                  ? "bg-primary text-on-primary"
                   : disabled
-                    ? "cursor-not-allowed bg-white text-ink/50 ring-1 ring-mist"
-                    : "bg-white text-ink ring-1 ring-mist hover:bg-mist/60"
+                    ? "cursor-not-allowed bg-surface text-ink/50 ring-1 ring-line"
+                    : "bg-surface text-ink ring-1 ring-line hover:bg-chip/60"
               }`}
             >
               {item.label}
               <span
                 className={
-                  active ? "ml-1.5 text-white/90" : "ml-1.5 text-ink/70"
+                  active ? "ml-1.5 text-on-primary" : "ml-1.5 text-ink/70"
                 }
               >
                 {item.count}
@@ -86,7 +95,7 @@ export default function HospitalBrowser({ listings }: { listings: Listing[] }) {
       </div>
 
       {visible.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-mist bg-white p-6">
+        <div className="mt-6 rounded-2xl border border-line bg-surface p-6">
           <h3 className="text-lg font-bold">Nothing listed here yet</h3>
           <p className="mt-2 text-ink/80">
             Try another category, or check back soon.

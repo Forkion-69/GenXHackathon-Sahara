@@ -10,7 +10,7 @@ export default function ListingCard({ listing }: { listing: Listing }) {
   const meta = [listing.area, listing.cost].filter(Boolean).join(" · ");
 
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-mist bg-white p-5">
+    <article className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5">
       <span
         className={`inline-flex w-fit rounded-full px-3 py-1 text-xs font-semibold ${CATEGORY_BADGE_STYLES[listing.category]}`}
       >
@@ -32,7 +32,7 @@ export default function ListingCard({ listing }: { listing: Listing }) {
         <Link
           href={`/listings/${listing.slug}`}
           aria-label={`View details for ${listing.name}`}
-          className="mt-3 inline-flex text-sm font-semibold text-teal hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal"
+          className="mt-3 inline-flex text-sm font-semibold text-link hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           View details <span aria-hidden="true">→</span>
         </Link>

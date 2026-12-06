@@ -7,9 +7,9 @@ export const CATEGORIES: { id: ListingCategory; label: string }[] = [
 ];
 
 export const CATEGORY_BADGE_STYLES: Record<ListingCategory, string> = {
-  stay: "bg-teal/10 text-teal",
-  food: "bg-marigold/30 text-ink",
-  transport: "bg-ink/10 text-ink",
+  stay: "bg-primary/10 text-link",
+  food: "bg-food/10 text-food",
+  transport: "bg-transport/10 text-transport",
 };
 
 export function categoryLabel(id: ListingCategory): string {
